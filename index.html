@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سنة جديدة معاكي ❤</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;500&display=swap" rel="stylesheet">
+<script>
+// =====================================================
+//   ✏️ عدّل الكلام من هنا بس
+//   غيّر اللي بين علامتين التنصيص " " وسيب الباقي زي ما هو
+// =====================================================
+const TEXT = {
+  herName: "شوشتي",                       // اسمها أو اسم الدلع
+  myName: "Toty",                          // اسمك (بيظهر في آخر الرسالة)
+
+  openTitle: "في حاجة صغيرة عشانك",          // أول شاشة
+  openButton: "افتحيها",                     // زرار البداية
+
+  heroTitle: "اول سنة ندخلها سوا ",        // العنوان الكبير
+  heroLine: "أحلى حاجة في السنة الجاية إني هبدأها معاكي",
+
+  countdownTitle: "فاضل على 2027",
+  newYearMessage: "كل سنة وإنتي حبيبتي ❤❤",   // بيظهر لما العداد يخلص
+
+  letterTitle: "رسالة ليكي ي شوووو",
+  letter: [                                  // كل سطر بين " " فقرة لوحده، وبعده فاصلة
+    "---- Happy New Year Ya Shoshty ----",
+    "This year is different compare with any year.",
+    "Because of having you by my side this year",
+    "I'm sure, inshallah, that this new year won't be our last todether, and we'll stay together for alifetime"
+  ],
+
+  reasonsTitle: "تفتكري اي هيكون حلو اوي في 2027 ؟ ",
+  reasonsButton: "دوسي عشان تعرفي",
+  reasons: [                                 // زوّد أو قلّل براحتك
+    "❤ Sho ❤",
+    "❤ Shosho ❤",
+    "❤ Toty ❤",
+    "❤ Koty ❤",
+    "❤❤ Youuuuuuuuu ❤❤"
+  ],
+
+  photos: [],   // صور (اختياري): حطها جنب الملف واكتب ["1.jpg", "2.jpg"]
+
+  question: "تكمّلي معايا السنة الجاية كمان؟",
+  yes: "أكيد",
+  no: "لأ",
+  answer: "كنت عارف ❤ ي شوووو"               // بيظهر لما تدوس أكيد
+};
+// =====================================================
+//   ✋ من هنا وتحت الكود، مش محتاج تلمسه
+// =====================================================
+</script>
+<style>
+:root{--night:#1b0b2e;--plum:#4a1747;--rose:#ff6f91;--gold:#ffd27a;--cream:#fff3e6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Tajawal,sans-serif;color:var(--cream);background:linear-gradient(var(--night),var(--plum) 55%,var(--night));text-align:center;line-height:1.9;min-height:100vh;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+h1,h2{font-family:'Aref Ruqaa',serif;color:var(--gold);line-height:1.5}
+h1{font-size:clamp(2.4rem,9vw,5rem);text-shadow:0 0 30px #ffd27a66}
+h2{font-size:2.2rem;margin-bottom:24px}
+section{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px 22px}
+button{font:500 1.15rem Tajawal,sans-serif;border:0;border-radius:40px;padding:12px 36px;background:var(--rose);color:var(--night);cursor:pointer;margin:8px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#gate{position:fixed;inset:0;z-index:10;background:var(--night);min-height:100%;transition:opacity 1s,visibility 1s}
+#gate.gone{opacity:0;visibility:hidden}
+.heart{font-size:6rem;color:var(--rose);animation:beat 1.2s infinite}
+@keyframes beat{15%{transform:scale(1.2)}30%{transform:scale(1)}}
+#count{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;font-size:1.1rem}
+#count b{display:block;font:700 3.5rem 'Aref Ruqaa',serif;color:var(--rose)}
+#letter{background:var(--cream);color:var(--night);max-width:600px;width:100%;padding:36px 28px;border-radius:6px;font-size:1.25rem;box-shadow:0 20px 60px #0008;transform:rotate(-1deg)}
+#letter p{margin-bottom:14px}
+#letter .sign{font:700 1.6rem 'Aref Ruqaa',serif;text-align:left;color:#a3214f}
+#reason{font:400 2rem 'Aref Ruqaa',serif;min-height:130px;max-width:500px}
+#photos{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+#photos img{width:min(260px,80vw);height:300px;object-fit:cover;border:10px solid var(--cream);border-bottom-width:40px;transform:rotate(2deg)}
+#answer{font:700 2.4rem 'Aref Ruqaa',serif;color:var(--rose);margin-top:24px}
+@media (prefers-reduced-motion:reduce){.heart{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<section id="gate">
+  <div class="heart">❤</div>
+  <h2 data-t="openTitle"></h2>
+  <button id="open" data-t="openButton"></button>
+</section>
+<section>
+  <h2 data-t="herName"></h2>
+  <h1 data-t="heroTitle"></h1>
+  <p data-t="heroLine" style="font-size:1.4rem"></p>
+</section>
+<section>
+  <h2 id="ctitle" data-t="countdownTitle"></h2>
+  <div id="count"></div>
+</section>
+<section>
+  <h2 data-t="letterTitle"></h2>
+  <div id="letter"></div>
+</section>
+<section>
+  <h2 data-t="reasonsTitle"></h2>
+  <p id="reason" aria-live="polite"></p>
+  <button id="more" data-t="reasonsButton"></button>
+</section>
+<div id="photos"></div>
+<section>
+  <h2 data-t="question"></h2>
+  <div><button id="yes" data-t="yes"></button><button id="no" data-t="no" style="background:var(--cream);position:relative"></button></div>
+  <p id="answer" aria-live="polite"></p>
+</section>
+<script>
+const $ = s => document.querySelector(s);
+document.querySelectorAll('[data-t]').forEach(e => e.textContent = TEXT[e.dataset.t]);
+
+const add = (parent, tag, text, cls='') => { const e = document.createElement(tag); e.textContent = text; e.className = cls; parent.appendChild(e); return e; };
+TEXT.letter.forEach(t => add($('#letter'), 'p', t));
+add($('#letter'), 'p', TEXT.myName, 'sign');
+TEXT.photos.forEach(src => { const i = add($('#photos'), 'img', ''); i.src = src; i.alt = 'صورتنا'; });
+
+// العداد
+const target = new Date(2027, 0, 1);
+let done = false;
+function tick(){
+  const d = target - new Date();
+  if (d <= 0) {
+    if (!done) { done = true; $('#ctitle').textContent = TEXT.newYearMessage; $('#count').textContent = ''; setInterval(() => boom(Math.random()*innerWidth, Math.random()*innerHeight*.6), 900); }
+    return;
+  }
+  const parts = [[d/864e5,'يوم'],[d/36e5%24,'ساعة'],[d/6e4%60,'دقيقة'],[d/1e3%60,'ثانية']];
+  $('#count').innerHTML = parts.map(p => `<div><b>${Math.floor(p[0])}</b>${p[1]}</div>`).join('');
+}
+
+// الألعاب النارية على شكل قلوب
+const c = $('#sky'), x = c.getContext('2d');
+let bits = [];
+function size(){ c.width = innerWidth; c.height = innerHeight; }
+size(); addEventListener('resize', size);
+function boom(px, py){
+  const color = ['#ff6f91','#ffd27a','#fff3e6','#c79bff'][Math.random()*4|0];
+  for (let i = 0; i < 50; i++) {
+    const t = i/50*Math.PI*2;
+    bits.push({x:px, y:py, color, life:1,
+      vx: 16*Math.sin(t)**3/5,
+      vy: -(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/5});
+  }
+}
+(function draw(){
+  x.clearRect(0,0,c.width,c.height);
+  bits = bits.filter(b => b.life > 0);
+  bits.forEach(b => { b.x+=b.vx; b.y+=b.vy; b.vx*=.97; b.vy=b.vy*.97+.02; b.life-=.012;
+    x.globalAlpha = Math.max(b.life,0); x.fillStyle = b.color; x.beginPath(); x.arc(b.x,b.y,2.5,0,7); x.fill(); });
+  requestAnimationFrame(draw);
+})();
+tick(); setInterval(tick, 1000);
+
+addEventListener('click', e => { if (e.clientX) boom(e.clientX, e.clientY); });
+$('#open').onclick = () => { $('#gate').classList.add('gone'); [0,300,600].forEach(ms => setTimeout(() => boom(innerWidth*(.2+Math.random()*.6), innerHeight*(.2+Math.random()*.4)), ms)); };
+
+let n = 0;
+$('#more').onclick = () => $('#reason').textContent = TEXT.reasons[n++ % TEXT.reasons.length];
+
+// زرار "لأ" بيهرب
+const run = () => $('#no').style.transform = `translate(${Math.random()*160-80}px, ${Math.random()*140+20}px)`;
+$('#no').onmouseenter = run;
+$('#no').onclick = run;
+$('#yes').onclick = () => { $('#answer').textContent = TEXT.answer; $('#no').hidden = true; for (let i=0;i<8;i++) setTimeout(() => boom(Math.random()*innerWidth, Math.random()*innerHeight*.7), i*250); };
+</script>
+</body>
+</html>
